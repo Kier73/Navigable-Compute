@@ -120,3 +120,174 @@ __all__ += ['GeneratorObservation','PreclosureLanguage','LanguageRevision',
             'verify_preclosure_language','verify_language_revision',
             'encode_preclosure','decode_preclosure','encode_revision',
             'decode_revision']
+
+# NCP-002: coupled possibility Grounds with shared resource constraints.
+from .coupled import (CoupledNotRealizable, SharedResource, CoupledBrief,
+    CoupledGround, construct_coupled, navigate_coupled, CoupledObstruction,
+    certify_coupled_obstruction)
+from .coupled_verify import verify_coupled, verify_coupled_obstruction
+__all__ += ['CoupledNotRealizable','SharedResource','CoupledBrief','CoupledGround',
+            'construct_coupled','navigate_coupled','CoupledObstruction',
+            'certify_coupled_obstruction','verify_coupled','verify_coupled_obstruction']
+
+# CGR-002: observed-epoch source admission.
+from .observed_ground import (TransitionObservation, ObservedEpoch, IncompleteSource,
+    SourceAdmission, admit_observed_epoch, navigate_observed)
+__all__ += ['TransitionObservation','ObservedEpoch','IncompleteSource',
+            'SourceAdmission','admit_observed_epoch','navigate_observed']
+
+# Temporal Ground network.
+from .ground_network import (Exhausted, Work, View, Edge, Route, Network,
+    discover as discover_ground_network, select as select_ground_route,
+    compose as compose_ground_routes)
+from .ground_network_verify import (verify_edge, replay as replay_ground_network,
+    lift_time, verify_selection, verify_realization, verify_composite)
+__all__ += ['Exhausted','Work','View','Edge','Route','Network',
+            'discover_ground_network','select_ground_route','compose_ground_routes',
+            'verify_edge','replay_ground_network','lift_time','verify_selection',
+            'verify_realization','verify_composite']
+
+# NCR-005: observer-native coordinate algebra (character/Walsh & one-hot).
+from .observer_native import (NativeAlgebra, NativeResult, construct_native_algebra,
+    navigate_native)
+from .observer_native_verify import verify_native_algebra, verify_native_result
+from .observer_native_wire import encode_native, decode_native
+__all__ += ['NativeAlgebra','NativeResult','construct_native_algebra',
+            'navigate_native','verify_native_algebra','verify_native_result',
+            'encode_native','decode_native']
+
+# NCR-006: symbolic dual row-space GF(2) observer quotient.
+from .symbolic_quotient import (AffineMap, SymbolicSource, SymbolicQuotient,
+    SymbolicResult, construct_symbolic_quotient, navigate_symbolic,
+    compose as compose_symbolic, word_operator)
+from .symbolic_quotient_verify import verify_symbolic_quotient, verify_symbolic_result
+from .symbolic_quotient_wire import encode_symbolic, decode_symbolic
+__all__ += ['AffineMap','SymbolicSource','SymbolicQuotient','SymbolicResult',
+            'construct_symbolic_quotient','navigate_symbolic','compose_symbolic',
+            'word_operator','verify_symbolic_quotient','verify_symbolic_result',
+            'encode_symbolic','decode_symbolic']
+
+# NCR-007: invariant-generated nonlinear Boolean Koopman observer processors.
+from .nonlinear_koopman import (PolynomialBudget, PolynomialInvariants,
+    BooleanOperator, PolynomialLawFamily, NonlinearKoopmanGround, NonlinearResult,
+    eval_poly, eval_observers, construct_polynomial_laws, pullback,
+    construct_koopman_ground, navigate_nonlinear)
+from .nonlinear_koopman_verify import (verify_polynomial_laws,
+    verify_koopman_ground, verify_nonlinear_result)
+from .nonlinear_koopman_wire import encode_nonlinear, decode_nonlinear
+__all__ += ['PolynomialBudget','PolynomialInvariants','BooleanOperator',
+            'PolynomialLawFamily','NonlinearKoopmanGround','NonlinearResult',
+            'eval_poly','eval_observers','construct_polynomial_laws','pullback',
+            'construct_koopman_ground','navigate_nonlinear','verify_polynomial_laws',
+            'verify_koopman_ground','verify_nonlinear_result',
+            'encode_nonlinear','decode_nonlinear']
+
+# NCR-008: realized observer image factorization.
+from .realized_image import (ImageBudget, Factor, ImageCertificate,
+    construct_image, verify_image, pack as pack_image, unpack as unpack_image,
+    packed_step)
+__all__ += ['ImageBudget','Factor','ImageCertificate','construct_image',
+            'verify_image','pack_image','unpack_image','packed_step']
+
+# NCR-009: complexity-aware portfolio navigation.
+from .complexity_navigation import (Candidate as ComplexityCandidate, Profile,
+    Portfolio, choose as choose_portfolio)
+__all__ += ['ComplexityCandidate','Profile','Portfolio','choose_portfolio']
+
+# NCR-010: addressable inverse temporal intention fibres.
+from .intention_fibre import (FibreBudget, Node as FibreNode, Fibre, Goal,
+    TemporalFibre, construct_fibre, construct_temporal_fibre)
+from .intention_fibre_verify import verify_fibre, verify_temporal_fibre
+__all__ += ['FibreBudget','FibreNode','Fibre','Goal','TemporalFibre',
+            'construct_fibre','construct_temporal_fibre','verify_fibre',
+            'verify_temporal_fibre']
+
+# NCR-011: adaptive coordinate ordering & persistent fibre refinement.
+from .fibre_order import (OrderedFibre, Attempt as OrderAttempt, frontier_order,
+    construct_ordered, verify_ordered, choose_ordered)
+from .fibre_refinement import (OverlayNode, Refinement, refine as refine_fibre,
+    observation_rows)
+from .fibre_refinement_verify import verify_refinement
+__all__ += ['OrderedFibre','OrderAttempt','frontier_order','construct_ordered',
+            'verify_ordered','choose_ordered','OverlayNode','Refinement',
+            'refine_fibre','observation_rows','verify_refinement']
+
+# NCR-012: structural attention on persistent solution Grounds.
+from .fibre_attention import (Offer, Prices, Outcome, Candidate as AttentionCandidate,
+    Plan as AttentionPlan, plan_attention, select_outcome)
+from .fibre_attention_verify import verify_attention
+__all__ += ['Offer','Prices','Outcome','AttentionCandidate','AttentionPlan',
+            'plan_attention','select_outcome','verify_attention']
+
+# NCR-013: conditional attention policies & optional VGI evidence binding.
+from .adaptive_attention import (Decision, Policy as AttentionPolicy, Session,
+    View as AttentionView, Runtime as AttentionRuntime, compile_policy)
+from .adaptive_attention_verify import verify_policy
+from .attention_evidence import (EvidenceStep, evidence_policy, advance_vgi,
+    verify_evidence_step)
+__all__ += ['Decision','AttentionPolicy','Session','AttentionView',
+            'AttentionRuntime','compile_policy','verify_policy','EvidenceStep',
+            'evidence_policy','advance_vgi','verify_evidence_step']
+
+# NCR-014: intent-neutral observation memory & optional E-CPU lineage sealing.
+from .observation_memory import (Reading, Memory as ObservationMemory,
+    restore as restore_observation_memory)
+from .observation_memory_native import (seal as seal_observation_memory,
+    recover as recover_observation_memory)
+__all__ += ['Reading','ObservationMemory','restore_observation_memory',
+            'seal_observation_memory','recover_observation_memory']
+
+# NCR-015 / NCR-016: induced procedural vocabulary & symbolic induction.
+from .procedural_vocabulary import Learned, Reduction, Vocabulary
+from .procedural_vocabulary_verify import verify_reduction
+__all__ += ['Learned','Reduction','Vocabulary','verify_reduction']
+
+# NCR-017 / NCR-018: induced transversal motifs & factored cube proofs.
+from .induced_transversal import (Example, Skill, Activation, induce,
+    transversals, activate)
+from .induced_transversal_verify import verify_example, verify_skill
+from .intention_cofactor import CubeProof, prove_cube
+from .intention_cofactor_verify import verify_cube
+__all__ += ['Example','Skill','Activation','induce','transversals','activate',
+            'verify_example','verify_skill','CubeProof','prove_cube','verify_cube']
+
+# NCR-019: intention-formed heterogeneous proof interpreter.
+from .intention_interpreter import (Truth, Cube, Limits, SpanProof, Witness,
+    RewriteExact, Attempt as RouteAttempt, Result as InterpreterResult,
+    catalogue_id, validate_request, combine_cofactors, Interpreter, route_order)
+from .intention_interpreter_verify import verify_result
+__all__ += ['Truth','Cube','Limits','SpanProof','Witness','RewriteExact',
+            'RouteAttempt','InterpreterResult','catalogue_id','validate_request',
+            'combine_cofactors','Interpreter','route_order','verify_result']
+
+# NCR-020 / NCR-021: reflective cost-aware routing & compiled decision tables.
+from .route_policy import (Stat, Policy as RoutePolicy, Trainer as RouteTrainer,
+    offered as offered_routes, features as route_features,
+    realize as realize_route_policy)
+from .compiled_routing import CompiledPolicy, BoundRouter
+__all__ += ['Stat','RoutePolicy','RouteTrainer','offered_routes','route_features',
+            'realize_route_policy','CompiledPolicy','BoundRouter']
+
+# NCR-022 / NCR-023: coalescent & recursive proof-DAG intelligence fleets.
+from .coalescent_fleet import (contribution as fleet_contribution,
+    admit as admit_fleet_contribution, Replica as FleetReplica)
+from .fleet_worker import (Source as FleetSource, Task as FleetTask,
+    vocabulary as fleet_vocabulary, skill as fleet_skill, fixture as fleet_fixture,
+    intention as fleet_intention, run_task as run_fleet_task)
+from .recursive_fleet import (describe as describe_recursive_proof,
+    parse as parse_recursive_proof, Graph as RecursiveProofGraph)
+__all__ += ['fleet_contribution','admit_fleet_contribution','FleetReplica',
+            'FleetSource','FleetTask','fleet_vocabulary','fleet_skill',
+            'fleet_fixture','fleet_intention','run_fleet_task',
+            'describe_recursive_proof','parse_recursive_proof','RecursiveProofGraph']
+
+# NCR-024: unified all-lane architect & canonical zero-float `vl.navigable-proof.v1`.
+from .architect import ALL_LANES, LaneRequest, LaneRealization, realize_lane
+from .vl_proof import (VL_PROOF_SCHEMA, VL_PROOF_MAX_BYTES, VALID_EPISTEMIC_STATUSES,
+    NavigableProofEnvelope, contains_float, canonical_json_bytes, domain_sha256,
+    build_vl_proof, emit_vl_proof, encode_vl_proof, decode_vl_proof, verify_vl_proof)
+__all__ += ['ALL_LANES','LaneRequest','LaneRealization','realize_lane',
+            'VL_PROOF_SCHEMA','VL_PROOF_MAX_BYTES','VALID_EPISTEMIC_STATUSES',
+            'NavigableProofEnvelope','contains_float','canonical_json_bytes',
+            'domain_sha256','build_vl_proof','emit_vl_proof','encode_vl_proof',
+            'decode_vl_proof','verify_vl_proof']

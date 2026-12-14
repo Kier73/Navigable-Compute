@@ -1,5 +1,9 @@
 # Navigable-Compute
 
+## NCR-024 — Unified all-lane architect & `vl.navigable-proof.v1`
+
+[NCR-024](docs/NCR-024.md) exports NCR-005..023 cleanly from `navigable_compute`, extends `architect.py` (`realize` / `realize_lane`) across all 20 qualified lanes with mandatory verification, and emits canonical zero-float `vl.navigable-proof.v1` envelopes with domain-separated SHA-256 digests ($\nu = \mathrm{SHA256}(\texttt{"vl.navigable-proof.v1"} \parallel \texttt{0x00} \parallel \operatorname{canon}(B_{\setminus\nu}))$) targeting `The Virtual Layer`. Run `python -m unittest discover -s tests -p test_ncr024_vl_proof.py -v`.
+
 ## NCR-023 — Recursive coalescent fleet
 
 [NCR-023](docs/NCR-023.md) admits content-addressed causal proof dependencies, reconstructs qualified native vocabulary and exercises 32-leaf multi-generation fleets. Dedicated five-minute hosted stress campaign measures sustained independent rounds. Run `python recursive_fleet_demo.py`.
