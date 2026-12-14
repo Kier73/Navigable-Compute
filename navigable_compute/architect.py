@@ -15,6 +15,7 @@ from .machine import Program
 from .ground import compile_ground, UnsupportedGround
 from .synthesis import Constraint
 from .observability import ObservationAt, synthesize_trace, verify_trace, TraceResult
+from .affine_external_verify import verify_trace_independent
 from .quotient import synthesize_quotient_trace, QuotientTraceReceipt
 from .quotient_verify import verify_quotient_trace
 from .law_synthesis import synthesize_additive_law, verify_additive_law, LawCertificate
@@ -745,6 +746,7 @@ def realize(
     *,
     max_states: int = 4096,
     max_coordinate_bits: int = 4096,
+    external_checker: bool = False,
 ) -> Realization | LaneRealization:
     """Choose an exact construction family, without a claimed general solver.
 
@@ -827,6 +829,14 @@ def realize(
         program, intention.observations, cert, fixed=intention.fixed_input
     ):
         raise AssertionError("affine Ground checker disagreed")
+    if external_checker:
+        if not verify_trace_independent(
+            program, intention.observations, cert, fixed=intention.fixed_input
+        ):
+            raise AssertionError("independent external affine checker disagreed")
+        return Realization(
+            "exact-gf2-affine", program, cert.initial, cert.rendered, cert, True
+        )
     return Realization(
         "exact-gf2-affine", program, cert.initial, cert.rendered, cert, False
     )
