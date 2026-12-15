@@ -154,6 +154,7 @@ def realize_lane(request: LaneRequest) -> LaneRealization:
             intent,
             max_states=p.get("max_states", 4096),
             max_coordinate_bits=p.get("max_coordinate_bits", 4096),
+            external_checker=bool(p.get("external_checker", False)),
         )
         if r.lane != lane:
             raise ValueError(f"requested lane {lane!r} but intention qualified as {r.lane!r}")
@@ -756,6 +757,11 @@ def realize(
     verifier is deterministic recomputation only.
     """
     if isinstance(intention, LaneRequest):
+        if external_checker and not intention.params.get("external_checker", False):
+            intention = LaneRequest(
+                lane=intention.lane,
+                params={**intention.params, "external_checker": True},
+            )
         return realize_lane(intention)
     if not isinstance(intention, Intention):
         raise TypeError("typed intention required")

@@ -79,10 +79,10 @@ def _extract_affine_via_machine(program: Program) -> tuple[list[int], int] | Non
         out = _bytes_to_int(execute(program, basis, 1))
         cols.append(out ^ offset)
 
-    # Empirical affine linearity spot-check: T(x ^ y) ^ T(0) == T(x) ^ T(y)
+    # Empirical affine linearity spot-check across all `size` bytes: T(x ^ y) ^ T(0) == T(x) ^ T(y)
     if width >= 2:
-        x_int = ((1 << width) - 1) & 0x55555555555555555555555555555555
-        y_int = ((1 << width) - 1) & 0x33333333333333333333333333333333
+        x_int = _bytes_to_int(bytes([0x55]) * size)
+        y_int = _bytes_to_int(bytes([0x33]) * size)
         tx = _bytes_to_int(execute(program, _int_to_bytes(x_int, size), 1))
         ty = _bytes_to_int(execute(program, _int_to_bytes(y_int, size), 1))
         txy = _bytes_to_int(execute(program, _int_to_bytes(x_int ^ y_int, size), 1))
