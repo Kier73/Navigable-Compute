@@ -32,7 +32,7 @@ def canonical(document: dict) -> bytes:
 
 
 def _valid_polynomial(poly: object, width: int) -> bool:
-    return (type(poly) is tuple and len(poly) <= 2048 and
+    return (type(poly) is tuple and
             all(type(m) is int and 0 <= m < 1 << width for m in poly) and
             tuple(sorted(set(poly))) == poly)
 
@@ -65,8 +65,8 @@ class PolynomialInvariants:
 
     def __post_init__(self) -> None:
         n = self.width
-        if type(n) is not int or not 2 <= n <= 128:
-            raise ValueError('require 2..128 implicitly represented source bits')
+        if type(n) is not int or n < 2:
+            raise ValueError('require >= 2 implicitly represented source bits')
         if (type(self.tiers) is not tuple or len(self.tiers) != n or
             any(type(t) is not int or not -1 <= t <= 32 for t in self.tiers)):
             raise ValueError('invalid causal rank tiers')
@@ -91,9 +91,9 @@ class PolynomialInvariants:
                 raise ValueError('active rows can depend only on strictly higher active tiers')
             if tuple(sorted(self.symmetry[j] for j in row)) != self.allowed_inputs[self.symmetry[i]]:
                 raise ValueError('declared symmetry does not preserve causal input topology')
-        if type(self.degree) is not int or not 1 <= self.degree <= 3:
-            raise ValueError('degree must be a bounded positive polynomial degree')
-        if (type(self.observers) is not tuple or not 1 <= len(self.observers) <= 16 or
+        if type(self.degree) is not int or self.degree < 1:
+            raise ValueError('degree must be a positive polynomial degree')
+        if (type(self.observers) is not tuple or len(self.observers) < 1 or
             any(not _valid_polynomial(poly, n) for poly in self.observers)):
             raise ValueError('invalid exact Boolean observer polynomials')
 
@@ -294,9 +294,9 @@ class NonlinearKoopmanGround:
 
 
 def construct_koopman_ground(family: PolynomialLawFamily, *,
-                             max_features: int = 128,
-                             term_limit: int = 1024,
-                             product_limit: int = 16384) -> NonlinearKoopmanGround:
+                             max_features: int | None = None,
+                             term_limit: int | None = None,
+                             product_limit: int | None = None) -> NonlinearKoopmanGround:
     """Construct the LEAST GF(2)-linear pullback-invariant observer subspace.
 
     Unlike approximate Koopman truncations, a budget violation refuses
@@ -304,19 +304,21 @@ def construct_koopman_ground(family: PolynomialLawFamily, *,
     """
     if not isinstance(family, PolynomialLawFamily):
         raise TypeError('constructed invariant law family required')
-    if (type(max_features) is not int or not 0 <= max_features <= 256 or
-        type(term_limit) is not int or not 1 <= term_limit <= 2048 or
-        type(product_limit) is not int or not 1 <= product_limit <= 200000):
+    if ((max_features is not None and (type(max_features) is not int or max_features < 0)) or
+        (term_limit is not None and (type(term_limit) is not int or term_limit < 1)) or
+        (product_limit is not None and (type(product_limit) is not int or product_limit < 1))):
         raise ValueError('invalid exact feature construction budgets')
+    eff_term = term_limit if term_limit is not None else 10**9
+    eff_prod = product_limit if product_limit is not None else 10**12
     pivots: dict[int, tuple[int, tuple[int, ...]]] = {}
     basis = []
     frontier = []
     def insert(poly: tuple[int, ...]):
         reduced, _ = _pivot_reduce(poly, pivots)
         if reduced:
-            if len(reduced) > term_limit:
+            if len(reduced) > eff_term:
                 raise PolynomialBudget('reduced feature exceeds term limit')
-            if len(basis) >= max_features:
+            if max_features is not None and len(basis) >= max_features:
                 raise PolynomialBudget('observer requires more exact future features')
             index = len(basis)
             pivots[max(reduced)] = (index, reduced)
@@ -331,15 +333,15 @@ def construct_koopman_ground(family: PolynomialLawFamily, *,
         frontier.clear()
         for row in previous:
             for operator in family.operators:
-                insert(pullback(row, operator, term_limit=term_limit,
-                                product_limit=product_limit))
+                insert(pullback(row, operator, term_limit=eff_term,
+                                product_limit=eff_prod))
     output = []
     for operator in family.operators:
         rows = []
         for row in basis:
             reduced, code = _pivot_reduce(
-                pullback(row,operator,term_limit=term_limit,
-                         product_limit=product_limit),pivots)
+                pullback(row,operator,term_limit=eff_term,
+                         product_limit=eff_prod),pivots)
             if reduced:
                 raise AssertionError('unclosed producer Koopman subspace')
             rows.append(code)
@@ -550,19 +552,21 @@ def construct_factored_koopman_ground(
     operator: BooleanOperator,
     observer: tuple[int, ...],
     *,
-    max_factor_features: int = 512,
-    term_limit: int = 1024,
-    product_limit: int = 65536,
+    max_factor_features: int | None = None,
+    term_limit: int | None = None,
+    product_limit: int | None = None,
 ) -> FactoredNonlinearKoopmanGround:
     """Factor a nonlinear Boolean operator + observer across invariant dependency closures
-    so every factor stays <= max_factor_features; fail closed via PolynomialBudget if irreducible."""
+    (with optional `max_factor_features` budget; unbounded when `None`)."""
     if not isinstance(operator, BooleanOperator):
         raise TypeError('BooleanOperator required')
     width = len(operator.rows)
     if not _valid_polynomial(observer, width):
         raise ValueError('invalid observer ANF polynomial')
-    if type(max_factor_features) is not int or not 1 <= max_factor_features <= 512:
-        raise ValueError('max_factor_features must be in 1..512')
+    if max_factor_features is not None and (type(max_factor_features) is not int or max_factor_features < 1):
+        raise ValueError('max_factor_features must be a positive integer or None')
+    eff_term = term_limit if term_limit is not None else 10**9
+    eff_prod = product_limit if product_limit is not None else 10**12
 
     def _close_sub(sub_op: BooleanOperator, sub_obs: tuple[tuple[int, ...], ...]) -> tuple[
         tuple[tuple[int, ...], ...], tuple[int, ...], tuple[int, ...]
@@ -574,9 +578,9 @@ def construct_factored_koopman_ground(
         def _ins(p: tuple[int, ...]) -> None:
             red, _ = _pivot_reduce(p, pivots)
             if red:
-                if len(red) > term_limit:
+                if len(red) > eff_term:
                     raise PolynomialBudget('reduced feature exceeds term limit')
-                if len(basis) >= max_factor_features:
+                if max_factor_features is not None and len(basis) >= max_factor_features:
                     raise PolynomialBudget('factor Koopman closure exceeds max_factor_features')
                 idx = len(basis)
                 pivots[max(red)] = (idx, red)
@@ -589,13 +593,13 @@ def construct_factored_koopman_ground(
             prev = tuple(frontier)
             frontier.clear()
             for row in prev:
-                _ins(pullback(row, sub_op, term_limit=term_limit, product_limit=product_limit))
+                _ins(pullback(row, sub_op, term_limit=eff_term, product_limit=eff_prod))
         if not basis:
             basis.append(())
         op_rows = []
         for row in basis:
             red, code = _pivot_reduce(
-                pullback(row, sub_op, term_limit=term_limit, product_limit=product_limit), pivots
+                pullback(row, sub_op, term_limit=eff_term, product_limit=eff_prod), pivots
             )
             if red:
                 raise AssertionError('unclosed factor Koopman subspace')

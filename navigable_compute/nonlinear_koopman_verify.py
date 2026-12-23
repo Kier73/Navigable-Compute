@@ -222,9 +222,7 @@ def verify_koopman_ground(family: PolynomialLawFamily,
             ground.digest != sha256(_canonical(ground.encode())).hexdigest() or
             ground.encode()['schema'] != KOOPMAN_SCHEMA or
             type(ground.basis) is not tuple or
-            ground.dimension > 256 or
             any(type(row) is not tuple or
-                len(row) > 2048 or
                 any(type(m) is not int or not 0 <= m < 1 << family.description.width
                     for m in row) or tuple(sorted(set(row))) != row
                 for row in ground.basis) or
@@ -239,7 +237,7 @@ def verify_koopman_ground(family: PolynomialLawFamily,
             any(type(mask) is not int or not 0 <= mask < 1 << ground.dimension
                 for mask in ground.observer_decoder)):
             return False
-        independent = _source_future_space(family, 256, term_limit, product_limit)
+        independent = _source_future_space(family, max(256, ground.dimension + 1), term_limit, product_limit)
         if len(independent) != ground.dimension:
             return False
         submitted = {}

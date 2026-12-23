@@ -194,7 +194,7 @@ class NonlinearKoopmanTests(unittest.TestCase):
                         {'tiers':(0,1,3,4)},
                         {'allowed_inputs':((1,2),(1,),(3,),())},
                         {'symmetry':(1,0,2,3)},
-                        {'degree':4},
+                        {'degree':0},
                         {'observers':((True,),)}):
             params={**base.__dict__,**changes}
             self.assertRaises(ValueError,PolynomialInvariants,**params)
