@@ -215,6 +215,26 @@ class NonlinearKoopmanTests(unittest.TestCase):
             self.assertRaises(ValueError,navigate_nonlinear,
                               family,ground,x,word,reps)
 
+    def test_factored_nonlinear_koopman_product_and_refusal(self):
+        from navigable_compute.nonlinear_koopman import (
+            BooleanOperator,
+            construct_factored_koopman_ground,
+        )
+        # Two coupled 4-bit nonlinear NFSRs: product observable x_0 * x_4
+        rows = (
+            (1, 2 | 4, 8), (1,), (2,), (4,),
+            (16, 32 | 64, 128), (16,), (32,), (64,),
+        )
+        op = BooleanOperator(rows)
+        obs = (1 | 16,)
+        fg = construct_factored_koopman_ground(op, obs, max_factor_features=32)
+        self.assertEqual(len(fg.components), 2)
+        state = 0b1011_0101
+        cur = state
+        for t in range(40):
+            self.assertEqual(fg.navigate(state, t), ((cur & 1) & ((cur >> 4) & 1)))
+            cur = op.apply(cur)
+
 
 if __name__=='__main__':
     unittest.main()
