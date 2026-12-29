@@ -1,0 +1,144 @@
+{
+  "compatibility": {
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python_min": "3.10",
+    "zero_float_wire": true
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "artifact_id": "nc-quotient-cnf-encoder-py",
+      "entrypoint": "navigable_compute.peer_capabilities:encode_affine_reachability_to_cnf",
+      "id": "nc-quotient-cnf-encoder-py",
+      "kind": "python_callable",
+      "path": "navigable_compute/peer_capabilities.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "319a675be7558c4649870036b6c7c5357d90845ed6a97f71083d856cc2d7088c",
+      "size_bytes": 28191
+    }
+  ],
+  "identity": "nc.quotient-obstruction.cnf-encoder",
+  "input_contract": {
+    "field_types": {
+      "generators": "list",
+      "horizon": "int",
+      "initial_state": "int",
+      "observer_rows": "list",
+      "schema": "str",
+      "target_observation": "int",
+      "width": "int"
+    },
+    "media_type": "application/json",
+    "required_fields": [
+      "generators",
+      "horizon",
+      "initial_state",
+      "observer_rows",
+      "schema",
+      "target_observation",
+      "width"
+    ],
+    "required_invariants": [
+      "zero_float"
+    ],
+    "schema": "nc.affine-reachability-problem.v1"
+  },
+  "intention": "encode_affine_reachability_obstruction_to_cnf",
+  "invariants": [
+    "content_addressed",
+    "deterministic",
+    "exact_gf2_krylov_quotient",
+    "fail_closed",
+    "zero_float"
+  ],
+  "output_contract": {
+    "field_types": {
+      "ambient_width": "int",
+      "cnf_sha256": "str",
+      "dimacs_cnf": "str",
+      "encoding_digest": "str",
+      "generator_count": "int",
+      "horizon": "int",
+      "navigable_proof": "dict",
+      "num_clauses": "int",
+      "num_vars": "int",
+      "problem_id": "str",
+      "problem_spec": "dict",
+      "quotient_digest": "str",
+      "quotient_dimension": "int",
+      "schema": "str",
+      "selector_vars": "list",
+      "source_digest": "str",
+      "state_vars": "list"
+    },
+    "guaranteed_invariants": [
+      "content_addressed",
+      "deterministic",
+      "exact_gf2_krylov_quotient",
+      "fail_closed",
+      "zero_float"
+    ],
+    "media_type": "application/json",
+    "provided_fields": [
+      "ambient_width",
+      "cnf_sha256",
+      "dimacs_cnf",
+      "encoding_digest",
+      "generator_count",
+      "horizon",
+      "navigable_proof",
+      "num_clauses",
+      "num_vars",
+      "problem_id",
+      "problem_spec",
+      "quotient_digest",
+      "quotient_dimension",
+      "schema",
+      "selector_vars",
+      "source_digest",
+      "state_vars"
+    ],
+    "schema": "vl.structured-cnf-encoding.v1"
+  },
+  "provenance": {
+    "created_by": "navigable_compute.peer_capabilities",
+    "envelope_sha256": "51711a07e932eeba34344fb1af32bd3dc31fbe78eaf9c12c2c887a062cf6d3a9",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/Navigable-Compute",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "external_packages": [],
+    "max_memory_mb": 64,
+    "max_time_ms": 2000,
+    "network_required": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/Navigable-Compute",
+  "source_revision": "62860d60dbf610c402db6e4e52c8492445cf6254",
+  "verification_evidence": {
+    "checks_passed": 2,
+    "evidence_digest": "c48a362084f821db5eb93fb67ae85af217d419de62885b318d8dd5698a1609d8",
+    "status": "VERIFIED",
+    "test_vectors": [
+      {
+        "ambient_width": 8,
+        "cnf_sha256": "cb9847863649dd830378b9fd9d2fe912cd514c26a57010cd0daec1a4d2169b86",
+        "name": "parity-preserving-8bit-to-3d-quotient",
+        "num_clauses": 20,
+        "num_vars": 10,
+        "quotient_dimension": 1
+      }
+    ],
+    "verifier": "navigable_compute.verify_symbolic_quotient+verify_vl_proof"
+  },
+  "version": "1.0.0"
+}

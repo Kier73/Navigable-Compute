@@ -1,0 +1,73 @@
+{
+  "capability_envelope_path": "ifs.emergent.certified-affine-reachability.capability.json",
+  "capability_identity": "ifs.emergent.certified-affine-reachability",
+  "capability_version": "1.1.0",
+  "envelope_sha256": "3c1bf6bfc6f97180a4dc1fd7fe2c52f4d5e11760334853ce41fb5ce0e5277158",
+  "ledger_head": "054b0d62e58b8171608f1928fb8bfadda8e4c0ab382c5edee9c0b9e0ddcb833e",
+  "ledger_seq": 2,
+  "lock_sha256": "e39e586a4f51304029538842e252134898bc945e2626d3bdd49d03aed2c38f1e",
+  "parent_capabilities": [
+    {
+      "envelope_sha256": "51711a07e932eeba34344fb1af32bd3dc31fbe78eaf9c12c2c887a062cf6d3a9",
+      "identity": "nc.quotient-obstruction.cnf-encoder",
+      "source_repository": "Kier73/Navigable-Compute",
+      "source_revision": "62860d60dbf610c402db6e4e52c8492445cf6254",
+      "version": "1.0.0"
+    },
+    {
+      "envelope_sha256": "1913f24be1ad7473d9530b1cb92fb98c0fd0df42b931491b0deff130d2313bac",
+      "identity": "ifs.rup-solver.exact-q-reducer",
+      "source_repository": "Kier73/In-Formation-Space",
+      "source_revision": "88c6310f4de4446794b54059686efa3245c6777f",
+      "version": "1.1.0"
+    },
+    {
+      "envelope_sha256": "a34f4da0cda2b21de2834400dbd9f3156775ccaba9da94a881fbc94835f22af4",
+      "identity": "vl64.unsat-proof.independent-verifier",
+      "source_repository": "Kier73/VL-64",
+      "source_revision": "083fb608452c828aad0467874ec26c8413f02806",
+      "version": "1.0.0"
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "artifacts/ifs_emergent_certified_affine_reachability_v1_1_0.py",
+      "role": "executable_artifact",
+      "sha256": "84f6a7ff3dd6eece2996b00a2c5858bae29e51008d2ca87854bcd0a28d1c0025",
+      "size_bytes": 6987
+    },
+    {
+      "path": "artifacts/stages/cdcl_rup_solver.py",
+      "role": "executable_artifact",
+      "sha256": "e9279c8017fbc990e0990410f64dd3bd792754e11625fb84c2bb79e1dff11d5e",
+      "size_bytes": 21187
+    },
+    {
+      "path": "artifacts/stages/stage_0_peer_capabilities.py",
+      "role": "executable_artifact",
+      "sha256": "319a675be7558c4649870036b6c7c5357d90845ed6a97f71083d856cc2d7088c",
+      "size_bytes": 28191
+    },
+    {
+      "path": "artifacts/stages/stage_1_peer_capabilities.py",
+      "role": "executable_artifact",
+      "sha256": "1b655731433bef3e16d98046cfebf5e91879e8f1e92332db972f5c69b1a41e1a",
+      "size_bytes": 16091
+    },
+    {
+      "path": "artifacts/stages/stage_2_peer_capabilities.py",
+      "role": "executable_artifact",
+      "sha256": "1b655731433bef3e16d98046cfebf5e91879e8f1e92332db972f5c69b1a41e1a",
+      "size_bytes": 16091
+    },
+    {
+      "path": "ifs.emergent.certified-affine-reachability.capability.json",
+      "role": "capability_envelope",
+      "sha256": "1199a78669bb26c415ee80d0aab9754a1304a1f6805d7b1484a7d2473bca1e33",
+      "size_bytes": 8046
+    }
+  ],
+  "schema": "vl.inheritance-lock.v1",
+  "source_repository": "Kier73/In-Formation-Space",
+  "source_revision": "88c6310f4de4446794b54059686efa3245c6777f"
+}

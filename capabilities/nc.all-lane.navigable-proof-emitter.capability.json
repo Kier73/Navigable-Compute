@@ -1,0 +1,125 @@
+{
+  "compatibility": {
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python_min": "3.10",
+    "zero_float_wire": true
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "artifact_id": "nc-all-lane-proof-emitter-py",
+      "entrypoint": "navigable_compute.peer_capabilities:emit_symbolic_orbit_proof",
+      "id": "nc-all-lane-proof-emitter-py",
+      "kind": "python_callable",
+      "path": "navigable_compute/peer_capabilities.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "319a675be7558c4649870036b6c7c5357d90845ed6a97f71083d856cc2d7088c",
+      "size_bytes": 28191
+    }
+  ],
+  "identity": "nc.all-lane.navigable-proof-emitter",
+  "input_contract": {
+    "field_types": {
+      "generators": "list",
+      "initial_state": "int",
+      "observer_rows": "list",
+      "repetitions": "int",
+      "schema": "str",
+      "width": "int",
+      "word": "list"
+    },
+    "media_type": "application/json",
+    "required_fields": [
+      "generators",
+      "initial_state",
+      "observer_rows",
+      "repetitions",
+      "schema",
+      "width",
+      "word"
+    ],
+    "required_invariants": [
+      "zero_float"
+    ],
+    "schema": "nc.symbolic-orbit-request.v1"
+  },
+  "intention": "emit_verified_symbolic_quotient_orbit_proof",
+  "invariants": [
+    "content_addressed",
+    "deterministic",
+    "exact_gf2_krylov_quotient",
+    "fail_closed",
+    "zero_float"
+  ],
+  "output_contract": {
+    "field_types": {
+      "final_projection_decimal": "str",
+      "independent_checker": "bool",
+      "lane": "str",
+      "navigable_proof": "dict",
+      "observed_decimal": "str",
+      "package_digest": "str",
+      "proof_digest": "str",
+      "schema": "str",
+      "source_digest": "str"
+    },
+    "guaranteed_invariants": [
+      "content_addressed",
+      "deterministic",
+      "exact_gf2_krylov_quotient",
+      "fail_closed",
+      "zero_float"
+    ],
+    "media_type": "application/json",
+    "provided_fields": [
+      "final_projection_decimal",
+      "independent_checker",
+      "lane",
+      "navigable_proof",
+      "observed_decimal",
+      "package_digest",
+      "proof_digest",
+      "schema",
+      "source_digest"
+    ],
+    "schema": "nc.navigable-proof-package.v1"
+  },
+  "provenance": {
+    "created_by": "navigable_compute.peer_capabilities",
+    "envelope_sha256": "59237dd1bd92e6a0843c017355f42453fc2ce5f7cc7d3bb66cfcc42efaffc637",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/Navigable-Compute",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "external_packages": [],
+    "max_memory_mb": 64,
+    "max_time_ms": 2000,
+    "network_required": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/Navigable-Compute",
+  "source_revision": "62860d60dbf610c402db6e4e52c8492445cf6254",
+  "verification_evidence": {
+    "checks_passed": 2,
+    "evidence_digest": "78ad751197f433b0f2b72b2e2b05e103b86938934416eee3b8bb1bf6ca26691d",
+    "status": "VERIFIED",
+    "test_vectors": [
+      {
+        "name": "4bit-cyclic-orbit-1e9+7",
+        "observed_decimal": "0",
+        "proof_digest": "8babdf51dd5203dfe98595702e8141d75daa91aa30a148a3adf5d9903d70cda0"
+      }
+    ],
+    "verifier": "navigable_compute.realize_lane+verify_vl_proof"
+  },
+  "version": "1.0.0"
+}
