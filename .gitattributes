@@ -1,4 +1,6 @@
 capabilities/** text eol=lf
 navigable_compute/capability_registry.py text eol=lf
+navigable_compute/capability_router.py text eol=lf
 navigable_compute/peer_capabilities.py text eol=lf
 tests/test_capability_inheritance_nc.py text eol=lf
+tests/test_capability_router.py text eol=lf
