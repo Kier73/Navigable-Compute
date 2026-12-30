@@ -8,8 +8,16 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python-version: ['3.11', '3.12', '3.13', '3.14']
     runs-on: ${{ matrix.os }}
+    env:
+      VL64_SRC_DIR: ${{ github.workspace }}/VL-64-main/src
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout the exact pinned VL-64 proof verifier
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/VL-64
+          ref: 083fb608452c828aad0467874ec26c8413f02806
+          path: VL-64-main
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
