@@ -63,9 +63,9 @@ class SymbolicSource:
 
     def __post_init__(self) -> None:
         n = self.width
-        if type(n) is not int or not 1 <= n <= 256:
-            raise ValueError('source bit width must be 1..256')
-        if (type(self.generators) is not tuple or not 1 <= len(self.generators) <= 16 or
+        if type(n) is not int or n < 1:
+            raise ValueError('source bit width must be >= 1')
+        if (type(self.generators) is not tuple or len(self.generators) < 1 or
             any(not isinstance(g, AffineMap) or type(g.rows) is not tuple or
                 len(g.rows) != n or
                 any(type(r) is not int or not 0 <= r < 1 << n for r in g.rows) or
@@ -73,7 +73,7 @@ class SymbolicSource:
                 for g in self.generators)):
             raise ValueError('need complete bounded affine generator matrices')
         if (type(self.observer_rows) is not tuple or
-            not 1 <= len(self.observer_rows) <= 32 or
+            len(self.observer_rows) < 1 or
             any(type(r) is not int or not 0 <= r < 1 << n
                 for r in self.observer_rows)):
             raise ValueError('invalid exact linear observer readouts')

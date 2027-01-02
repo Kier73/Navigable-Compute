@@ -20,8 +20,8 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "319a675be7558c4649870036b6c7c5357d90845ed6a97f71083d856cc2d7088c",
-      "size_bytes": 28191
+      "sha256": "608125141e8260b900dfc032b59445fc67ac50a48ea48a116e6c35b57dc90d20",
+      "size_bytes": 28094
     }
   ],
   "identity": "nc.all-lane.navigable-proof-emitter",
@@ -93,7 +93,7 @@
   },
   "provenance": {
     "created_by": "navigable_compute.peer_capabilities",
-    "envelope_sha256": "59237dd1bd92e6a0843c017355f42453fc2ce5f7cc7d3bb66cfcc42efaffc637",
+    "envelope_sha256": "2e349728642fcaf05d4ac8de9933fc923d9fb125b6889b0f824cbb3aa2709bcc",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/Navigable-Compute",
@@ -107,7 +107,7 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Kier73/Navigable-Compute",
-  "source_revision": "62860d60dbf610c402db6e4e52c8492445cf6254",
+  "source_revision": "f853b3bbea3d14b83fd8cbd73448e48a9b547098",
   "verification_evidence": {
     "checks_passed": 2,
     "evidence_digest": "78ad751197f433b0f2b72b2e2b05e103b86938934416eee3b8bb1bf6ca26691d",
