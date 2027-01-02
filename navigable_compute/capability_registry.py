@@ -384,6 +384,8 @@ def validate_dependency_dag(envelopes: Mapping[str, Mapping[str, Any]]) -> list[
         for dep in env["dependencies"]:
             dep_id = dep["identity"]
             if dep_id not in envelopes:
+                if dep.get("optional", False):
+                    continue
                 raise CapabilityRegistryError(f"missing dependency {dep_id!r} required by {cid!r}")
             dep_env = envelopes[dep_id]
             if not satisfies_version_constraint(dep_env["version"], dep["version_constraint"]):

@@ -10,9 +10,9 @@ sensor, neural, or authorized E-CPU execution is inferred.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, replace
 from hashlib import sha256
-import json
 
 SOURCE_SCHEMA = 'navigable-compute.symbolic-affine-source.v0.1'
 QUOTIENT_SCHEMA = 'navigable-compute.symbolic-observer-quotient.v0.1'
@@ -240,7 +240,7 @@ class SymbolicResult:
 def navigate_symbolic(source: SymbolicSource, quotient: SymbolicQuotient,
                       initial: int, word: tuple[int, ...], repetitions: int) -> SymbolicResult:
     if not isinstance(source, SymbolicSource) or not isinstance(quotient, SymbolicQuotient):
-        raise ValueError('unqualified source or quotient')
+        raise TypeError('unqualified source or quotient')
     if quotient.source_sha256 != source.digest:
         raise ValueError('changed source Ground or observer')
     if type(initial) is not int or not 0 <= initial < 1 << source.width:

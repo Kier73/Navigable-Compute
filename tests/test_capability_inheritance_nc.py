@@ -194,6 +194,15 @@ class NativePeerCapabilitiesTests(unittest.TestCase):
         self.assertEqual(orbit_rcpt.output["lane"], "symbolic-quotient")
         self.assertTrue(orbit_rcpt.output["independent_checker"])
 
+        # Verify live composition with `nc.quotient-obstruction.cnf-encoder` via emit_step_cnf=True.
+        orbit_cnf = reg.execute(
+            "nc.all-lane.navigable-proof-emitter",
+            {**orbit_req, "repetitions": 1, "emit_step_cnf": True},
+        )
+        self.assertTrue(orbit_cnf.verified)
+        self.assertIn("step_cnf_encoding", orbit_cnf.output)
+        self.assertIn("p cnf ", orbit_cnf.output["step_cnf_encoding"]["dimacs_cnf"])
+
     def test_encoder_standalone_matches_registry_output(self) -> None:
         prob = _make_unseen_affine_problem(
             problem_id="nc-det-check",

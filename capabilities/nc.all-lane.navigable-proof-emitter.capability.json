@@ -9,7 +9,12 @@
     "python_min": "3.10",
     "zero_float_wire": true
   },
-  "dependencies": [],
+  "dependencies": [
+    {
+      "identity": "nc.quotient-obstruction.cnf-encoder",
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
   "executable_artifacts": [
     {
       "artifact_id": "nc-all-lane-proof-emitter-py",
@@ -20,8 +25,8 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "608125141e8260b900dfc032b59445fc67ac50a48ea48a116e6c35b57dc90d20",
-      "size_bytes": 28094
+      "sha256": "8266cb475a44cd88f0b3eece0135754304f7e5452bf03bc8fc91050aa2d0a632",
+      "size_bytes": 29000
     }
   ],
   "identity": "nc.all-lane.navigable-proof-emitter",
@@ -93,7 +98,7 @@
   },
   "provenance": {
     "created_by": "navigable_compute.peer_capabilities",
-    "envelope_sha256": "2e349728642fcaf05d4ac8de9933fc923d9fb125b6889b0f824cbb3aa2709bcc",
+    "envelope_sha256": "061fec7177c8fd8ea69edcc5b002f66c661eae5300db1227f5d241ae9bfd7c95",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/Navigable-Compute",
@@ -107,7 +112,7 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Kier73/Navigable-Compute",
-  "source_revision": "f853b3bbea3d14b83fd8cbd73448e48a9b547098",
+  "source_revision": "1777b3be3e424fd8bdd716fc5480d4dc19c90f06",
   "verification_evidence": {
     "checks_passed": 2,
     "evidence_digest": "78ad751197f433b0f2b72b2e2b05e103b86938934416eee3b8bb1bf6ca26691d",
